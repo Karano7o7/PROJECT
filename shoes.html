@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Stride — Shoes (Demo)</title>
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    /* --------------------------
+       Simple design variables
+       -------------------------- */
+    :root{
+      --bg: #0f1724;
+      --card: #0b1220;
+      --muted: #9aa4b2;
+      --accent: linear-gradient(90deg,#0ea5a4,#7c3aed);
+      --glass: rgba(255,255,255,0.03);
+      --radius: 14px;
+      --gap: 18px;
+      --ease: cubic-bezier(.2,.9,.25,1);
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family:Inter,system-ui,Segoe UI,Arial;
+      background: radial-gradient(1200px 400px at 10% 10%, rgba(124,58,237,0.06), transparent),
+                  linear-gradient(180deg,#071029 0%, #061523 100%);
+      color:#e6eef6;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.4;
+      padding:32px;
+    }
+
+    /* --------------------------
+       Layout
+       -------------------------- */
+    .container{max-width:1200px;margin:0 auto}
+
+    header{
+      display:flex;align-items:center;justify-content:space-between;
+      gap:16px;margin-bottom:28px;
+    }
+    .brand{display:flex;align-items:center;gap:12px}
+    .logo{
+      width:56px;height:56px;background:var(--accent);border-radius:12px;display:flex;align-items:center;justify-content:center;font-weight:800;color:#fff;box-shadow:0 8px 30px rgba(124,58,237,0.14);
+      transform:translateZ(0);transition:transform .35s var(--ease);
+    }
+    .logo:hover{transform:translateY(-3px) scale(1.02)}
+    .brand h1{font-size:18px;margin:0}
+    .brand p{margin:0;font-size:12px;color:var(--muted)}
+
+    nav{display:flex;gap:14px;align-items:center}
+    nav a{color:var(--muted);text-decoration:none;font-weight:600}
+    .cta{background:var(--accent);padding:10px 14px;border-radius:12px;color:white;text-decoration:none;font-weight:700;box-shadow:0 8px 20px rgba(14,165,164,0.10);transition:transform .25s var(--ease)}
+    .cta:hover{transform:translateY(-3px)}
+
+    /* --------------------------
+       Hero
+       -------------------------- */
+    .hero{display:grid;grid-template-columns:1fr 420px;gap:var(--gap);align-items:center;margin-bottom:34px}
+    .hero-card{
+      background:linear-gradient(180deg,rgba(255,255,255,0.02),transparent);
+      padding:28px;border-radius:var(--radius);backdrop-filter:blur(6px);box-shadow:0 10px 40px rgba(2,6,23,0.6);
+      transition:transform .5s var(--ease), box-shadow .5s var(--ease);
+    }
+    .hero-card:hover{transform:translateY(-6px);box-shadow:0 20px 60px rgba(2,6,23,0.75)}
+
+    .kicker{display:inline-block;padding:6px 10px;border-radius:999px;background:var(--glass);color:var(--muted);font-size:12px;margin-bottom:12px}
+    .headline{font-size:32px;margin:0 0 10px}
+    .sub{color:var(--muted);margin-bottom:18px}
+    .actions{display:flex;gap:12px}
+
+    /* --------------------------
+       Right hero preview (big shoe)
+       -------------------------- */
+    .preview{
+      display:flex;align-items:center;justify-content:center;padding:22px;border-radius:var(--radius);background:linear-gradient(150deg, rgba(124,58,237,0.06), rgba(14,165,164,0.03));
+      position:relative;overflow:visible;height:380px
+    }
+    .shoe{
+      width:320px;height:320px;background:url('https://images.unsplash.com/photo-1600180758890-01f0b3f8f226?auto=format&fit=crop&w=800&q=80') center/cover no-repeat;border-radius:20px;transform:rotate(-12deg) translateY(12px);box-shadow:0 30px 70px rgba(2,6,23,0.7);
+      transition:transform .9s var(--ease), box-shadow .45s var(--ease);
+    }
+    .preview:hover .shoe{transform:rotate(-6deg) translateY(-6px) scale(1.04);box-shadow:0 40px 80px rgba(2,6,23,0.8)}
+
+    /* --------------------------
+       Filters + grid
+       -------------------------- */
+    .filters{display:flex;gap:12px;flex-wrap:wrap;margin:18px 0 12px}
+    .chip{padding:8px 12px;border-radius:999px;background:var(--glass);color:var(--muted);cursor:pointer;transition:all .25s var(--ease)}
+    .chip.active{background:var(--accent);color:white;transform:translateY(-4px)}
+
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:18px}
+
+    .card{background:linear-gradient(180deg,rgba(255,255,255,0.015),transparent);padding:14px;border-radius:14px;overflow:hidden;transition:transform .35s var(--ease), box-shadow .35s var(--ease)}
+    .card:hover{transform:translateY(-8px);box-shadow:0 18px 50px rgba(2,6,23,0.6)}
+    .thumb{height:180px;border-radius:10px;overflow:hidden;position:relative}
+    .thumb img{width:100%;height:100%;object-fit:cover;transition:transform .6s var(--ease)}
+    .card:hover .thumb img{transform:scale(1.06) rotate(-2deg)}
+    .meta{display:flex;justify-content:space-between;align-items:center;padding-top:10px}
+    .price{font-weight:800}
+    .small{color:var(--muted);font-size:13px}
+
+    /* --------------------------
+       simple modal (product quick view)
+       -------------------------- */
+    .modal{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(2,6,23,0.6);opacity:0;pointer-events:none;transition:opacity .25s}
+    .modal.open{opacity:1;pointer-events:auto}
+    .modal-card{background:#071028;padding:20px;border-radius:12px;max-width:960px;width:96%;display:flex;gap:16px;align-items:center}
+    .modal-left{flex:1}
+    .modal-right{flex:1}
+    .close{background:transparent;border:0;color:var(--muted);font-weight:700;cursor:pointer}
+
+    /* --------------------------
+       footer and responsive
+       -------------------------- */
+    footer{margin-top:44px;color:var(--muted);font-size:13px}
+
+    @media (max-width:900px){
+      .hero{grid-template-columns:1fr;}
+      .preview{height:260px}
+      .shoe{width:260px;height:260px}
+      header{flex-direction:column;align-items:flex-start;gap:12px}
+    }
+
+    @media (max-width:520px){
+      .shoe{width:220px;height:220px}
+      body{padding:18px}
+    }
+
+    /* tiny utility */
+    .muted{color:var(--muted)}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <header>
+      <div class="brand">
+        <div class="logo">S</div>
+        <div>
+          <h1>Stride</h1>
+          <p class="muted">Premium shoes — simple demo</p>
+        </div>
+      </div>
+
+      <nav>
+        <a href="#">Home</a>
+        <a href="#products">Shop</a>
+        <a href="#about">About</a>
+        <a class="cta" href="#products">Shop Now</a>
+      </nav>
+    </header>
+
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero-card">
+        <span class="kicker">New — Luxury Collection</span>
+        <h2 class="headline">Stride LX — Modern comfort meets style</h2>
+        <p class="sub">A clean, minimal storefront with smooth transitions — inspired by high-end product pages such as a Range Rover product showcase. Easy to read and easy to modify.</p>
+
+        <div class="actions">
+          <a class="cta" href="#products">Explore Collection</a>
+          <button class="chip" id="view-latest">View Latest</button>
+        </div>
+
+        <div style="margin-top:18px;color:var(--muted);font-size:14px">
+          <strong>Quick features:</strong> responsive layout • hover micro-animations • product quick-view • simple filters
+        </div>
+      </div>
+
+      <div class="preview" aria-hidden="true">
+        <div class="shoe" id="hero-shoe"></div>
+      </div>
+    </section>
+
+    <!-- Filters -->
+    <div class="filters" id="filters">
+      <div class="chip active" data-filter="all">All</div>
+      <div class="chip" data-filter="sneakers">Sneakers</div>
+      <div class="chip" data-filter="running">Running</div>
+      <div class="chip" data-filter="formal">Formal</div>
+      <div class="chip" data-filter="limited">Limited</div>
+    </div>
+
+    <!-- Products grid -->
+    <section id="products" class="grid" aria-live="polite">
+
+      <!-- Product Card (repeat) -->
+      <article class="card" data-category="sneakers" data-id="1">
+        <div class="thumb"><img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=800&q=60" alt="white sneakers"></div>
+        <div class="meta">
+          <div>
+            <div style="font-weight:700">Aero Runner</div>
+            <div class="small muted">Sneakers • Unisex</div>
+          </div>
+          <div class="price">₹6,499</div>
+        </div>
+      </article>
+
+      <article class="card" data-category="running" data-id="2">
+        <div class="thumb"><img src="https://images.unsplash.com/photo-1596464716129-1d6b0b3a0c3b?auto=format&fit=crop&w=800&q=60" alt="running shoe"></div>
+        <div class="meta">
+          <div>
+            <div style="font-weight:700">CloudStride</div>
+            <div class="small muted">Road Running</div>
+          </div>
+          <div class="price">₹7,250</div>
+        </div>
+      </article>
+
+      <article class="card" data-category="formal" data-id="3">
+        <div class="thumb"><img src="https://images.unsplash.com/photo-1545239351-1141bd82e8a6?auto=format&fit=crop&w=800&q=60" alt="leather shoe"></div>
+        <div class="meta">
+          <div>
+            <div style="font-weight:700">Elm Leather</div>
+            <div class="small muted">Formal • Men</div>
+          </div>
+          <div class="price">₹8,999</div>
+        </div>
+      </article>
+
+      <article class="card" data-category="limited" data-id="4">
+        <div class="thumb"><img src="https://images.unsplash.com/photo-1528701800488-0e1ee1b3f3ae?auto=format&fit=crop&w=800&q=60" alt="limited edition"></div>
+        <div class="meta">
+          <div>
+            <div style="font-weight:700">Noir LX — Limited</div>
+            <div class="small muted">Limited • Collector</div>
+          </div>
+          <div class="price">₹18,500</div>
+        </div>
+      </article>
+
+      <article class="card" data-category="sneakers" data-id="5">
+        <div class="thumb"><img src="https://images.unsplash.com/photo-1547041296-6a897b5b7b44?auto=format&fit=crop&w=800&q=60" alt="street sneakers"></div>
+        <div class="meta">
+          <div>
+            <div style="font-weight:700">Urban Flex</div>
+            <div class="small muted">Street • Unisex</div>
+          </div>
+          <div class="price">₹5,499</div>
+        </div>
+      </article>
+
+    </section>
+
+    <!-- Modal quick view -->
+    <div class="modal" id="modal">
+      <div class="modal-card">
+        <div class="modal-left">
+          <div style="height:300px;border-radius:12px;background-size:cover;background-position:center" id="modal-image"></div>
+        </div>
+        <div class="modal-right">
+          <button class="close" id="close-btn">✕ Close</button>
+          <h3 id="modal-title" style="margin-top:8px">Product</h3>
+          <p class="muted" id="modal-desc">Description here</p>
+          <div style="margin-top:12px;font-weight:800" id="modal-price">₹0</div>
+          <div style="margin-top:18px">
+            <button class="cta" style="margin-right:10px">Add to cart</button>
+            <button class="chip" id="buy-now">Buy now</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <footer>
+      © 2025 Stride — Crafted for steps. Built as a demo.
+    </footer>
+  </div>
+
+  <script>
+    // Simple interactions: filters + quick view modal
+    const chips = document.querySelectorAll('.chip[data-filter], .chip[data-filter]');
+    const cards = document.querySelectorAll('.card');
+    const filters = document.getElementById('filters');
+
+    filters.addEventListener('click', (e)=>{
+      const chip = e.target.closest('.chip');
+      if(!chip || !chip.dataset.filter) return;
+      document.querySelectorAll('.chip').forEach(c=>c.classList.remove('active'));
+      chip.classList.add('active');
+      const filter = chip.dataset.filter;
+      cards.forEach(card=>{
+        if(filter==='all' || card.dataset.category===filter) {
+          card.style.display='block';
+          card.style.opacity='1';
+          card.style.transform='translateY(0)';
+        } else {
+          card.style.display='none';
+        }
+      })
+    })
+
+    // Quick view modal
+    const modal = document.getElementById('modal');
+    const modalImage = document.getElementById('modal-image');
+    const modalTitle = document.getElementById('modal-title');
+    const modalDesc = document.getElementById('modal-desc');
+    const modalPrice = document.getElementById('modal-price');
+    const closeBtn = document.getElementById('close-btn');
+
+    document.querySelectorAll('.card').forEach(card=>{
+      card.addEventListener('click', ()=>{
+        const img = card.querySelector('img').src;
+        const title = card.querySelector('div[style]').textContent || card.querySelector('div > div').textContent;
+        const price = card.querySelector('.price').textContent;
+        modalImage.style.backgroundImage = `url(${img})`;
+        modalTitle.textContent = card.querySelector('div > div').textContent;
+        modalDesc.textContent = card.querySelector('.small').textContent;
+        modalPrice.textContent = price;
+        modal.classList.add('open');
+      })
+    })
+    closeBtn.addEventListener('click', ()=>modal.classList.remove('open'));
+    modal.addEventListener('click', (e)=>{ if(e.target===modal) modal.classList.remove('open') })
+
+    // tiny hero image rotation on mousemove for a luxe feel
+    const heroShoe = document.getElementById('hero-shoe');
+    const preview = document.querySelector('.preview');
+    preview.addEventListener('mousemove',(e)=>{
+      const rect = preview.getBoundingClientRect();
+      const x = (e.clientX - rect.left) / rect.width - 0.5; // -0.5 .. 0.5
+      const y = (e.clientY - rect.top) / rect.height - 0.5;
+      heroShoe.style.transform = `rotate(${x*12 - 12}deg) translateY(${y*18}px) scale(${1+Math.abs(x)*0.03})`;
+    });
+    preview.addEventListener('mouseleave',()=>{ heroShoe.style.transform='rotate(-12deg) translateY(12px)' })
+
+    // accessibility: keyboard close ESC
+    document.addEventListener('keydown',(e)=>{ if(e.key==='Escape') modal.classList.remove('open') })
+
+    // small helper: when "View Latest" clicked, scroll to top product and briefly pulse it
+    document.getElementById('view-latest').addEventListener('click',()=>{
+      const first = document.querySelector('.card');
+      first.scrollIntoView({behavior:'smooth',block:'center'});
+      first.style.transition='box-shadow .25s, transform .25s';
+      first.style.boxShadow='0 28px 80px rgba(124,58,237,0.18)';
+      setTimeout(()=>{ first.style.boxShadow=''; },900)
+    })
+  </script>
+</body>
+</html>

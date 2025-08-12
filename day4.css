@@ -1,0 +1,40 @@
+*{
+    margin: 0;
+    padding: 10;
+    box-sizing: border-box;
+}
+
+html,body {
+    height : 100%;
+    width: 100%;
+}
+
+.main{
+    background-color: rgb(255, 4, 0);
+    height: 50%;
+    width: 50%;
+}
+
+.mainkabeta1{
+    background-color: rgb(4, 4, 153);
+    height: 20%;
+    width: 10%;
+    position:absolute;
+    
+}
+
+.mainkabeta2{
+    background-color: rgb(255, 238, 0);
+    height: 20%;
+    width: 20%;
+    /* position: absolute; */
+    
+}
+
+.mainkabeta3{
+    background-color: rgb(36, 153, 4);
+    height: 10%;
+    width: 15%;
+    /* position: relative; */
+    
+}

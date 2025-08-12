@@ -1,0 +1,24 @@
+*{
+    margin: 10px;
+    padding:0px;
+    box-sizing:border-box;
+}
+html,body{
+    height: 100%;
+    width: 100%;
+}
+
+.child1{
+      background-image:url(fullstackintro/premium_photo-1680608155016-3faa9cbdc236.avif);
+    background-color: blue;
+    height: 100%;
+    width: 100%;
+    position: absolute;
+    top: 23rem;
+    bottom: 40rem;
+    left: 44rem;
+    right: 20rem;
+    transform: translate(-50% , -50%);
+  
+
+}

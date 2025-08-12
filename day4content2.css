@@ -1,0 +1,84 @@
+*{
+    margin: 0%;
+    padding: 0%;
+    box-sizing: border-box;
+}
+html,body{
+    height: 100px;
+    width: 50px;
+}
+
+.classmain{
+    display: flex;
+    gap: 20px;
+    height: 100%;
+    width: 10%;
+    align-items: center;
+    justify-content:space-between;
+    flex-wrap: wrap;
+}
+
+.page1{
+    height:10vh;
+    width: 10vw;
+    background-color: rgb(0, 172, 23);
+    padding-top: 10px;
+    text-align: left;
+}
+
+.page2{
+    height:10vh;
+    width: 10vw;
+    background-color: rgb(0, 20, 172);
+    text-align: center;
+}
+
+.page3{
+    height:10vh;
+    width: 10vw;
+    background-color: rgb(255, 0, 89);
+    text-align: center;
+}
+
+.page4{
+    height:10vh;
+    width: 10vw;
+    background-color: rgb(87, 158, 182);
+    text-align: center;
+}
+.page5{
+    height:10vh;
+    width: 10vw;
+    background-color: rgb(199, 78, 120);
+    text-align: center;
+}
+.page6{
+    height:10vh;
+    width: 10vw;
+    background-color: rgb(255, 181, 239);
+    text-align: center;
+}
+.page7{
+    height:10vh;
+    width: 10vw;
+    background-color: rgb(33, 16, 22);
+    text-align: center;
+}
+.page8{
+    height:10vh;
+    width: 10vw;
+    background-color: rgb(224, 248, 85);
+    text-align: center;
+}
+.page9{
+    height:10vh;
+    width: 10vw;
+    background-color: rgb(83, 53, 96);
+    text-align: center;
+}
+.page10{
+    height:10vh;
+    width: 10vw;
+    background-color: rgb(37, 130, 142);
+    text-align: center;
+}
